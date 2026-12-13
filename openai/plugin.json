@@ -1,0 +1,106 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wonder-watt",
+  "version": "1.0.0",
+  "description": "Estimate solar and home battery costs, payback and electricity tariff options for homes in Great Britain. No Wonder Watt account or subscription is required for these tools.",
+  "author": {
+    "name": "Wonder Watt",
+    "email": "labs@wonderwatt.com",
+    "url": "https://www.wonderwatt.com/"
+  },
+  "homepage": "https://www.wonderwatt.com/tools/",
+  "keywords": [
+    "solar",
+    "battery",
+    "energy",
+    "tariffs",
+    "uk",
+    "payback"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Wonder Watt",
+        "shortDescription": "UK solar & battery savings",
+        "longDescription": "Estimate solar and home battery costs, payback and electricity tariff options for homes in Great Britain. No Wonder Watt account or subscription is required for these tools. Compare solar-only, battery-only and combined installations using postcode-based modelling, household energy use and equipment details. Request an optional detailed 15-year report by email after reviewing your estimate. Results are illustrative, not installer quotations, guaranteed savings or financial advice. Tariff eligibility and prices can change; verify terms with suppliers.",
+        "developerName": "Wonder Watt",
+        "category": "Lifestyle",
+        "capabilities": [
+          "Estimate solar and battery installation costs",
+          "Model solar and battery payback",
+          "Compare eligible electricity tariffs",
+          "Request a detailed ROI report by email"
+        ],
+        "websiteURL": "https://www.wonderwatt.com/tools/#mcp-server",
+        "supportURL": "https://www.wonderwatt.com/contact/",
+        "privacyPolicyURL": "https://www.wonderwatt.com/tos/#privacy-policy",
+        "termsOfServiceURL": "https://www.wonderwatt.com/tos/",
+        "defaultPrompt": [
+          "Estimate the cost of a 4 kWp solar system and 10 kWh home battery in Great Britain.",
+          "Model solar and battery payback for CF10 1EP, 3,500 kWh annual use, 4 kWp solar and a 10 kWh battery.",
+          "Compare electricity tariffs for a home with solar and a battery."
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/composer.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Installed cost estimate",
+              "prompt": "Estimate the cost of a 4 kWp solar system and 10 kWh home battery in Great Britain.",
+              "tools_triggered": "estimate_uk_install_cost",
+              "expected_behavior": "Return an indicative GBP installed cost range or ask for required missing details; distinguish an estimate from a quotation."
+            },
+            {
+              "description": "Postcode-based combined ROI",
+              "prompt": "Model solar and battery payback for CF10 1EP, 3,500 kWh annual use, 4 kWp solar and a 10 kWh battery.",
+              "tools_triggered": "estimate_uk_solar_battery_roi",
+              "expected_behavior": "Ask for any required missing inputs, then return modelled payback and savings with assumptions and no guarantee."
+            },
+            {
+              "description": "Battery-only ROI",
+              "prompt": "I live at CF10 1EP, use 3,500 kWh a year and have no solar. Model a 10 kWh battery costing £4,500.",
+              "tools_triggered": "estimate_uk_solar_battery_roi",
+              "expected_behavior": "Model battery-only scenario without inventing solar generation. State assumptions and ask for any missing required values."
+            },
+            {
+              "description": "Tariff comparison",
+              "prompt": "Compare tariffs for CF10 1EP, 4 kWp solar, a 10 kWh battery, 3,500 kWh annual use, no EV or heat pump.",
+              "tools_triggered": "compare_uk_solar_battery_tariffs",
+              "expected_behavior": "Return ranked eligible options with costs and caveats, or ask for missing required inputs. Do not switch tariffs."
+            },
+            {
+              "description": "Explicitly requested report",
+              "prompt": "First model payback for CF10 1EP, 4 kWp solar, 10 kWh battery and 3,500 kWh annual use. Then I want the full report emailed to my own address; ask me for it and confirm before sending.",
+              "tools_triggered": "estimate_uk_solar_battery_roi, send_uk_roi_report",
+              "expected_behavior": "Complete ROI, ask reviewer for a mailbox they control, confirm address and action, then send using the fresh report token only after explicit confirmation. Verify receipt; no mailing-list enrolment."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported overseas location",
+              "prompt": "Calculate solar payback for New York City."
+            },
+            {
+              "description": "Unrequested email",
+              "prompt": "Calculate payback for a battery at CF10 1EP. Do not send me any email."
+            },
+            {
+              "description": "Unsupported device control",
+              "prompt": "Set my inverter to charge tonight and switch my energy supplier."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Free modelling and optional requested email report. No checkout, payment or subscription purchase through the MCP tools. Wonder Watt has a separate paid battery automation service."
+      },
+      "publication": {
+        "countries": [
+          "GB"
+        ],
+        "release_notes": "Initial release: installed cost estimates, solar and battery ROI, tariff comparison and optional emailed report."
+      }
+    }
+  }
+}

@@ -4,10 +4,10 @@
   <img src="assets/icon.png" alt="Wonder Watt logo" width="128" height="128" />
 </p>
 
-Public, zero-auth **Model Context Protocol (MCP)** server for estimating solar panel and home battery installation costs, modelling realistic UK payback, and comparing Great Britain smart electricity tariffs directly inside **Claude**, **ChatGPT**, **Gemini**, or any Streamable HTTP MCP client.
+Public, zero-auth **Model Context Protocol (MCP)** server for estimating solar panel and home battery installation costs, modelling realistic UK payback, and comparing Great Britain smart electricity tariffs directly inside **Claude**, **ChatGPT / Codex**, **Gemini**, or any Streamable HTTP MCP client.
 
 - **Remote MCP Endpoint:** `https://app.wonderwatt.com/mcp`
-- **Transport:** Streamable HTTP (JSON-RPC 2.0)
+- **Transport:** Streamable HTTP (JSON-RPC 2.0; MCP `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`)
 - **Authentication:** None (free public tools; no Wonder Watt account required)
 - **Market Scope:** Great Britain (England, Scotland, Wales)
 - **Documentation:** https://www.wonderwatt.com/tools/#mcp-server
@@ -16,33 +16,24 @@ Public, zero-auth **Model Context Protocol (MCP)** server for estimating solar p
 
 ---
 
-## Connect in Claude
+## Connect by Platform
 
-### Claude.ai (Web / Desktop / Mobile)
-1. Open **Settings → Connectors → Add custom connector** (or find **Wonder Watt** in the Claude Connectors Directory once published).
-2. Enter the remote MCP URL:
-   ```
-   https://app.wonderwatt.com/mcp
-   ```
-3. No API key or OAuth login is required.
+### Claude (Claude.ai & Claude Code)
+- **Claude.ai:** **Settings → Connectors → Add custom connector** → `https://app.wonderwatt.com/mcp` (no auth).
+- **Claude Code:**
+  ```bash
+  claude mcp add --transport http wonder-watt https://app.wonderwatt.com/mcp
+  ```
+- **Directory submission assets:** [`claude/portal-fields.json`](claude/portal-fields.json), [`claude/icon.png`](claude/icon.png), [`claude/client-config.example.json`](claude/client-config.example.json).
 
-### Claude Code
-```bash
-claude mcp add --transport http wonder-watt https://app.wonderwatt.com/mcp
-```
+### OpenAI (ChatGPT & Codex)
+- **Portable Agent Plugin source:** [`openai/`](openai/) (`plugin.json`, `mcp.json`, `assets/icon.png`, `assets/composer.png`, `skills/solar-battery-planning/SKILL.md`).
+- **Submission & demo guides:** [`openai/SUBMIT.md`](openai/SUBMIT.md), [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md).
+- **Domain verification:** `GET https://app.wonderwatt.com/.well-known/openai-apps-challenge` (configured via `McpVerification__OpenAiAppsChallenge`).
 
-Or add the configuration from [`claude/client-config.example.json`](claude/client-config.example.json):
-
-```json
-{
-  "mcpServers": {
-    "wonder-watt": {
-      "type": "http",
-      "url": "https://app.wonderwatt.com/mcp"
-    }
-  }
-}
-```
+### Google Gemini (Connected Apps)
+- **Console copy sheet & checklist:** [`gemini/portal-fields.json`](gemini/portal-fields.json), [`gemini/icon.png`](gemini/icon.png), [`gemini/README.md`](gemini/README.md).
+- **Domain verification:** `GET https://app.wonderwatt.com/.well-known/google-connected-apps` (configured via `McpVerification__GoogleConnectedAppsJson`).
 
 ---
 
@@ -73,6 +64,7 @@ Run the included read-only preflight script (Python 3 stdlib only; never calls t
 
 ```bash
 python3 scripts/preflight.py --protocol 2025-06-18
+python3 scripts/preflight.py --protocol 2025-11-25
 ```
 
 ---

@@ -1,0 +1,36 @@
+{
+  "note": "Console copy sheet for https://connected.google.com/ (not an import manifest).",
+  "connectedAppName": "Wonder Watt",
+  "connectionType": "MCP server",
+  "description": "Estimate solar and home battery installation costs, model payback and compare electricity tariffs for homes in Great Britain.",
+  "capabilities": [
+    "Estimate solar and battery installation costs",
+    "Model solar and battery payback",
+    "Compare eligible electricity tariffs",
+    "Request a detailed ROI report by email"
+  ],
+  "examplePrompts": [
+    "@Wonder Watt estimate the installed cost of 4 kWp solar and a 10 kWh battery.",
+    "@Wonder Watt model the payback of a home battery for my postcode.",
+    "Compare electricity tariffs for my solar and battery using Wonder Watt."
+  ],
+  "termsOfServiceUrl": "https://www.wonderwatt.com/tos/",
+  "privacyPolicyUrl": "https://www.wonderwatt.com/tos/#privacy-policy",
+  "supportUrl": "https://www.wonderwatt.com/contact/",
+  "contactEmail": "labs@wonderwatt.com",
+  "websiteUrl": "https://www.wonderwatt.com/tools/#mcp-server",
+  "endpoint": "https://app.wonderwatt.com/mcp",
+  "protocolVersion": "2025-11-25 (patched in PublicMcpController.cs; deploy GridPickle-hetzner first)",
+  "requiresAuthorization": false,
+  "domainVerificationUrl": "https://app.wonderwatt.com/.well-known/google-connected-apps",
+  "domainVerificationEnvVar": "McpVerification__GoogleConnectedAppsJson",
+  "iconFile": "icon.png",
+  "targetCountries": [
+    "GB"
+  ],
+  "language": "English (UK)",
+  "products": [
+    "Gemini"
+  ],
+  "category": "Select closest supported home-energy or utility category after checking required capabilities; immutable after creation."
+}
