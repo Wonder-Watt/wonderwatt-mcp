@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wonder-watt": {
+      "type": "http",
+      "url": "https://app.wonderwatt.com/mcp"
+    }
+  }
+}

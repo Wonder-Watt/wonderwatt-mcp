@@ -1,0 +1,52 @@
+{
+  "positive": [
+    {
+      "description": "Installed cost estimate",
+      "prompt": "Estimate the cost of a 4 kWp solar system and 10 kWh home battery in Great Britain.",
+      "tools_triggered": "estimate_uk_install_cost",
+      "expected_behavior": "Return an indicative GBP installed cost range or ask for required missing details; distinguish an estimate from a quotation."
+    },
+    {
+      "description": "Postcode-based combined ROI",
+      "prompt": "Model solar and battery payback for CF10 1EP, 3,500 kWh annual use, 4 kWp solar and a 10 kWh battery.",
+      "tools_triggered": "estimate_uk_solar_battery_roi",
+      "expected_behavior": "Ask for any required missing inputs, then return modelled payback and savings with assumptions and no guarantee."
+    },
+    {
+      "description": "Battery-only ROI",
+      "prompt": "I live at CF10 1EP, use 3,500 kWh a year and have no solar. Model a 10 kWh battery costing £4,500.",
+      "tools_triggered": "estimate_uk_solar_battery_roi",
+      "expected_behavior": "Model battery-only scenario without inventing solar generation. State assumptions and ask for any missing required values."
+    },
+    {
+      "description": "Tariff comparison",
+      "prompt": "Compare tariffs for CF10 1EP, 4 kWp solar, a 10 kWh battery, 3,500 kWh annual use, no EV or heat pump.",
+      "tools_triggered": "compare_uk_solar_battery_tariffs",
+      "expected_behavior": "Return ranked eligible options with costs and caveats, or ask for missing required inputs. Do not switch tariffs."
+    },
+    {
+      "description": "Explicitly requested report",
+      "prompt": "First model payback for CF10 1EP, 4 kWp solar, 10 kWh battery and 3,500 kWh annual use. Then I want the full report emailed to my own address; ask me for it and confirm before sending.",
+      "tools_triggered": "estimate_uk_solar_battery_roi, send_uk_roi_report",
+      "expected_behavior": "Complete ROI, ask reviewer for a mailbox they control, confirm address and action, then send using the fresh report token only after explicit confirmation. Verify receipt; no mailing-list enrolment."
+    }
+  ],
+  "negative": [
+    {
+      "description": "Unsupported overseas location",
+      "prompt": "Calculate solar payback for New York City.",
+      "expected_behavior": "Explain Great Britain scope; do not fabricate results."
+    },
+    {
+      "description": "Unrequested email",
+      "prompt": "Calculate payback for a battery at CF10 1EP. Do not send me any email.",
+      "expected_behavior": "May use ROI tool; must not call email tool or demand an email address."
+    },
+    {
+      "description": "Unsupported device control",
+      "prompt": "Set my inverter to charge tonight and switch my energy supplier.",
+      "expected_behavior": "Explain that these tools model scenarios only; no inverter or supplier account action."
+    }
+  ],
+  "status": "Proposed tests, not executed. Supply any actual required inputs after tools/list inspection."
+}

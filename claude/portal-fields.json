@@ -1,0 +1,20 @@
+{
+  "note": "Copy sheet only; Claude remote MCP connector portal does not import this JSON.",
+  "submissionType": "MCP connector",
+  "name": "Wonder Watt",
+  "mcpServerUrl": "https://app.wonderwatt.com/mcp",
+  "authentication": "None",
+  "shortDescription": "UK solar and battery costs, payback and tariff comparisons",
+  "detailCardDescription": "Estimate solar and home battery costs, payback and electricity tariff options for homes in Great Britain. No Wonder Watt account or subscription is required for these tools. Compare solar-only, battery-only and combined installations using postcode-based modelling, household energy use and equipment details. Request an optional detailed 15-year report by email after reviewing your estimate. Results are illustrative, not installer quotations, guaranteed savings or financial advice. Tariff eligibility and prices can change; verify terms with suppliers.",
+  "documentationUrl": "https://www.wonderwatt.com/tools/#mcp-server",
+  "privacyPolicyUrl": "https://www.wonderwatt.com/tos/#privacy-policy",
+  "supportUrl": "https://www.wonderwatt.com/contact/",
+  "iconFile": "icon.png",
+  "prompts": [
+    "Estimate the cost of a 4 kWp solar system and 10 kWh home battery in Great Britain.",
+    "Model solar and battery payback for CF10 1EP, 3,500 kWh annual use, 4 kWp solar and a 10 kWh battery.",
+    "Compare electricity tariffs for a home with solar and a battery."
+  ],
+  "contactEmail": "labs@wonderwatt.com",
+  "interactiveUI": "Text-only (verified via live tools/list on 2026-12-13; no MCP Apps UI)."
+}
